@@ -9,3 +9,11 @@ export async function getAllPosts(): Promise<PostType[]> {
   }
   return response.json();
 }
+
+export async function getPostById(id: string) {
+  const response = await fetch(`${API_URL}/posts/${id}`, {
+    method: "GET",
+  });
+  const data = await response.json();
+  return data;
+}
