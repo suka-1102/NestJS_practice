@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post } from '@nestjs/common';
 import { PostsService } from './posts.service.js';
 import type { PostInput, PostType } from './post.interface.js';
+import { CreatePostDto, UpdatePostDto } from './post.dto.js';
 
 @Controller('posts')
 export class PostsController {
@@ -12,7 +13,7 @@ export class PostsController {
   }
 
   @Post()
-  create(@Body() input: PostInput): PostType {
+  create(@Body() input: CreatePostDto): PostType {
     return this.postsService.create(input);
   }
 
@@ -22,7 +23,7 @@ export class PostsController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() input: Partial<PostInput>): PostType {
+  update(@Param('id') id: string, @Body() input: UpdatePostDto): PostType {
     return this.postsService.update(id, input);
   }
 
