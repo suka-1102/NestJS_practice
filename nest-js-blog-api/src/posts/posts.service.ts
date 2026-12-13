@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PostType } from './post.interface.js';
+import { randomUUID } from 'node:crypto';
+import type { PostInput, PostType } from './post.interface.js';
 
 @Injectable()
 export class PostsService {
@@ -9,8 +10,16 @@ export class PostsService {
     return this.posts;
   }
 
-  create(post: PostType) {
+  create(input: PostInput): PostType {
+    const post: PostType = {
+      id: randomUUID(), // 重複しないIDを作る
+      title: input.title,
+      content: input.content,
+      author: input.author,
+      createdAt: new Date().toISOString(),
+    };
     this.posts.push(post);
+    return post;
   }
 
   findById(id: string): PostType {
@@ -19,5 +28,18 @@ export class PostsService {
       throw new NotFoundException(`Post ${id} not found`);
     }
     return post;
+  }
+
+  update(id: string, input: Partial<PostInput>): PostType {
+    const post = this.findById(id);
+    post.title = input.title ?? post.title;
+    post.content = input.content ?? post.content;
+    post.author = input.author ?? post.author;
+    return post;
+  }
+
+  remove(id: string): void {
+    const post = this.findById(id);
+    this.posts.splice(this.posts.indexOf(post), 1);
   }
 }
